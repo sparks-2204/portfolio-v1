@@ -33,6 +33,8 @@ Everything you need to change is in **`src/data/site.ts`**. It is commented at t
 7. `skills` — languages and tools
 8. `contactIntro`, `footerNote`
 
+Section ids and labels for the nav live in `src/data/navigation.ts`.
+
 Search for `Your Name`, `Your University`, `Company Name`, `Project Name`, `yourusername`, and `you@example.com` to catch every placeholder.
 
 The résumé link points at `public/resume.pdf`, which currently holds a clearly marked placeholder. Replace that file and the link works as-is.
@@ -74,11 +76,13 @@ To remove it, delete the `<CustomCursor />` line from `src/layouts/Base.astro`. 
 
 ## Navigation
 
-`src/components/SectionNav.astro` renders a one-page section index for intro, projects, experience, about, and contact. At 1080px and wider it sits in the left margin as a small monospaced list with a moss square beside the current section. Below that it becomes a fixed bottom bar with the same five links.
+`src/components/SectionNav.astro` renders a one-page section index for intro, projects, experience, about, and contact. At 1080px and wider it sits in the left margin as a small monospaced list with a moss square beside the current section. Below that, a menu button in the header opens a compact contents panel with the same links.
+
+The mobile menu is a native disclosure, so it opens and closes without JavaScript. Small enhancements handle Escape, outside clicks, and closing the panel after a section is chosen.
 
 The current section updates on scroll: whichever section crosses the upper third of the viewport is marked, and `aria-current="location"` is set on its link. At the bottom of the page the last section stays current. Clicking a link keeps that destination marked while its smooth scroll settles.
 
-To remove the nav, delete `<SectionNav />` from `src/layouts/Base.astro` and the `.site-nav` rules from `src/styles/global.css`.
+To remove the nav, delete `<SectionNav />` from `src/layouts/Base.astro`, remove `<MobileNav />` from `src/components/Hero.astro`, and remove the `.site-nav` and `.mobile-*` rules from `src/styles/global.css`.
 
 ## Structure
 
@@ -94,11 +98,14 @@ src/
     CustomCursor.astro
     Experience.astro
     Hero.astro
+    MobileNav.astro   header menu for small screens
     Projects.astro
     SectionHeading.astro
-    SectionNav.astro   section index / scroll spy
+    SectionNav.astro  desktop section index / scroll spy
     ThemeToggle.astro
-  data/site.ts        all editable content
+  data/
+    navigation.ts     section ids and labels
+    site.ts           all editable content
   layouts/Base.astro  head, fonts, theme boot script
   pages/index.astro   page composition
   styles/global.css   tokens, components, print styles
@@ -106,7 +113,7 @@ src/
 
 ## Notes
 
-- No hamburger, carousel, or form. The nav is a plain section index, and the contact section links directly to email.
+- No carousel or form. The nav is a plain section index, and the contact section links directly to email.
 - External links open in a new tab and say so in their accessible labels.
 - Focus rings are visible, link labels are explicit, and all text colors meet WCAG AA contrast in both themes.
 - Update `site` in `astro.config.mjs` to your real domain if you want absolute URLs in metadata.

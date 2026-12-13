@@ -1,11 +1,5 @@
 ---
-const sections = [
-  { id: "top", label: "intro" },
-  { id: "projects", label: "projects" },
-  { id: "experience", label: "experience" },
-  { id: "about", label: "about" },
-  { id: "contact", label: "contact" },
-];
+import { sections } from "../data/navigation";
 ---
 
 <nav class="site-nav" aria-label="Sections">
@@ -30,8 +24,13 @@ const sections = [
 
 <script>
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".site-nav-link"));
-  const sections = links
-    .map((link) => document.getElementById(link.dataset.section ?? ""))
+  const ids = [
+    ...new Set(
+      links.map((link) => link.dataset.section).filter((id): id is string => Boolean(id)),
+    ),
+  ];
+  const sections = ids
+    .map((id) => document.getElementById(id))
     .filter((section): section is HTMLElement => section !== null);
 
   if (links.length > 0 && sections.length > 0) {

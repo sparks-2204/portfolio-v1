@@ -1,13 +1,15 @@
 ---
 import { Download, Mail } from "@lucide/astro";
 import BrandIcon from "./BrandIcon.astro";
+import MobileNav from "./MobileNav.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { site } from "../data/site";
 ---
 
 <header id="top" class="shell">
-  <div class="flex justify-end pt-5 sm:pt-7">
+  <div class="flex items-center justify-end gap-2 pt-5 sm:pt-7">
     <ThemeToggle />
+    <MobileNav />
   </div>
 
   <div class="pt-14 pb-2 sm:pt-24">
