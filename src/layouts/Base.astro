@@ -61,6 +61,16 @@ const {
         }
       })();
     </script>
+
+    <noscript>
+      <style is:inline>
+        /* Without JS the disclosure cannot close itself after a section is
+           chosen, so fold it away once focus leaves the trigger. */
+        body:has(:target) .mobile-nav:not(:has(> summary:focus)) .mobile-menu {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

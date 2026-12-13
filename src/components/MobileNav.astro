@@ -1,5 +1,5 @@
 ---
-import { Menu, X } from "@lucide/astro";
+import { ArrowUpRight, Menu, X } from "@lucide/astro";
 import { sections } from "../data/navigation";
 ---
 
@@ -11,27 +11,42 @@ import { sections } from "../data/navigation";
   </summary>
 
   <nav class="mobile-menu" aria-label="Sections">
-    <div class="mobile-menu-head">
-      <p class="section-label" aria-hidden="true">contents</p>
-      <span class="h-px flex-1 bg-rule" aria-hidden="true"></span>
-    </div>
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-head">
+        <p class="section-label" aria-hidden="true">contents</p>
+        <span class="h-px flex-1 bg-rule" aria-hidden="true"></span>
+        <p class="mobile-menu-count" aria-hidden="true">
+          {String(sections.length).padStart(2, "0")}
+        </p>
+      </div>
 
-    <ul class="mobile-menu-list">
-      {
-        sections.map((section, index) => (
-          <li>
-            <a
-              class:list={["site-nav-link", { "is-active": index === 0 }]}
-              href={`#${section.id}`}
-              data-section={section.id}
-              aria-current={index === 0 ? "location" : undefined}
-            >
-              {section.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+      <ul class="mobile-menu-list">
+        {
+          sections.map((section, index) => (
+            <li class="mobile-menu-item" style={`--index:${index}`}>
+              <a
+                class:list={["site-nav-link", { "is-active": index === 0 }]}
+                href={`#${section.id}`}
+                data-section={section.id}
+                aria-current={index === 0 ? "location" : undefined}
+              >
+                <span class="mobile-menu-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="mobile-menu-word">{section.label}</span>
+                <span class="mobile-menu-mark" aria-hidden="true" />
+                <ArrowUpRight
+                  class="mobile-menu-arrow"
+                  size={22}
+                  stroke-width={1.5}
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </nav>
 </details>
 
@@ -40,41 +55,91 @@ import { sections } from "../data/navigation";
 
   if (mobileNav instanceof HTMLDetailsElement) {
     const toggle = mobileNav.querySelector("summary");
+    const root = document.documentElement;
     const desktop = window.matchMedia("(min-width: 1080px)");
+    const closeDelay = 300;
+    let closeTimer = 0;
 
-    const close = () => {
-      if (mobileNav.open) mobileNav.open = false;
+    const open = () => {
+      window.clearTimeout(closeTimer);
+      mobileNav.classList.remove("is-closing");
+      mobileNav.open = true;
+      root.classList.add("menu-open");
     };
 
-    const closeAndRestoreFocus = () => {
-      if (!mobileNav.open) return;
-
-      close();
-
-      if (toggle instanceof HTMLElement) toggle.focus();
+    const finishClose = () => {
+      mobileNav.classList.remove("is-closing");
+      mobileNav.open = false;
+      root.classList.remove("menu-open");
     };
 
-    // Let the anchor navigation start before the panel hides its links.
+    const close = (after?: () => void) => {
+      if (!mobileNav.open) {
+        after?.();
+        return;
+      }
+
+      // Unlock first so an anchor can begin scrolling behind the curtain.
+      root.classList.remove("menu-open");
+      mobileNav.classList.add("is-closing");
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        finishClose();
+        after?.();
+      }, closeDelay);
+    };
+
+    toggle?.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      if (mobileNav.open) {
+        close(() => toggle instanceof HTMLElement && toggle.focus());
+      } else {
+        open();
+      }
+    });
+
     mobileNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         const target = link.hash ? document.getElementById(link.hash.slice(1)) : null;
+        const heading = target?.querySelector("h1, h2");
+        const focusTarget = heading instanceof HTMLElement ? heading : target;
 
-        if (target instanceof HTMLElement) {
-          const heading = target.querySelector("h1, h2");
-          const focusTarget = heading instanceof HTMLElement ? heading : target;
-
-          if (!focusTarget.hasAttribute("tabindex")) focusTarget.setAttribute("tabindex", "-1");
-
-          // Wait for the anchor's default navigation before moving focus.
-          window.setTimeout(() => focusTarget.focus({ preventScroll: true }), 0);
+        if (focusTarget instanceof HTMLElement && !focusTarget.hasAttribute("tabindex")) {
+          focusTarget.setAttribute("tabindex", "-1");
         }
 
-        requestAnimationFrame(close);
+        // Move focus once the panel has lifted so it is not lost on close.
+        close(() => {
+          if (focusTarget instanceof HTMLElement) focusTarget.focus({ preventScroll: true });
+        });
       });
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeAndRestoreFocus();
+      if (event.key !== "Escape" || !mobileNav.open) return;
+      close(() => toggle instanceof HTMLElement && toggle.focus());
+    });
+
+    // Keep Tab inside the open panel instead of reaching the covered page.
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab" || !mobileNav.open) return;
+
+      const focusable = [toggle, ...mobileNav.querySelectorAll("a")].filter(
+        (element): element is HTMLElement => element instanceof HTMLElement,
+      );
+      const first = focusable[0];
+      const last = focusable.at(-1);
+
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
 
     document.addEventListener("pointerdown", (event) => {
@@ -83,7 +148,11 @@ import { sections } from "../data/navigation";
     });
 
     desktop.addEventListener("change", (event) => {
-      if (event.matches) close();
+      if (!event.matches) return;
+
+      window.clearTimeout(closeTimer);
+      finishClose();
+      if (toggle instanceof HTMLElement) toggle.blur();
     });
   }
 </script>
