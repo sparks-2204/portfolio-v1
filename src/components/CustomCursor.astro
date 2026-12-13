@@ -1,0 +1,73 @@
+---
+import { MousePointer2 } from "@lucide/astro";
+---
+
+<div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+  <MousePointer2 size={16} stroke-width={2} />
+</div>
+
+<script>
+  const cursor = document.getElementById("custom-cursor");
+  const root = document.documentElement;
+  const finePointer = window.matchMedia("(pointer: fine)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const forcedColors = window.matchMedia("(forced-colors: active)");
+
+  if (cursor instanceof HTMLElement) {
+    let active = false;
+
+    const interactiveSelector =
+      "a, button, input, select, textarea, summary, label, [role='button'], [role='link']";
+
+    const canUse = () =>
+      finePointer.matches && !reduceMotion.matches && !forcedColors.matches;
+
+    const hide = () => {
+      cursor.classList.remove("is-visible", "is-pressed");
+    };
+
+    const deactivate = () => {
+      active = false;
+      root.classList.remove("has-custom-cursor");
+      cursor.classList.remove("is-visible", "is-interactive", "is-pressed");
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch" || !canUse()) return;
+
+      if (!active) {
+        active = true;
+        root.classList.add("has-custom-cursor");
+      }
+
+      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      cursor.classList.add("is-visible");
+
+      // Keep the cursor state in sync with the element underneath it.
+      const target = event.target;
+      const isInteractive =
+        target instanceof Element && Boolean(target.closest(interactiveSelector));
+
+      cursor.classList.toggle("is-interactive", isInteractive);
+    };
+
+    const syncPreference = () => {
+      if (!canUse()) deactivate();
+    };
+
+    document.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("pointerdown", (event) => {
+      if (active && event.pointerType !== "touch") {
+        cursor.classList.add("is-pressed");
+      }
+    });
+    document.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"));
+    document.addEventListener("pointercancel", hide);
+    document.addEventListener("pointerleave", hide);
+    window.addEventListener("blur", hide);
+
+    finePointer.addEventListener("change", syncPreference);
+    reduceMotion.addEventListener("change", syncPreference);
+    forcedColors.addEventListener("change", syncPreference);
+  }
+</script>

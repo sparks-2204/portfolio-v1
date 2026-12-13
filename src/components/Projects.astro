@@ -1,0 +1,59 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import SectionHeading from "./SectionHeading.astro";
+import { site } from "../data/site";
+---
+
+<section id="projects" aria-labelledby="projects-heading" class="section shell">
+  <SectionHeading id="projects-heading" label="projects" />
+
+  <ul class="mt-6 divide-y divide-rule">
+    {
+      site.projects.map((project) => (
+        <li class="py-7 sm:py-8">
+          <h3 class="text-[1.3125rem] leading-snug font-medium tracking-[-0.02em]">
+            <a
+              class="title-link inline-flex items-baseline gap-1.5"
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title}, source on GitHub`}
+            >
+              {project.title}
+              <ArrowUpRight
+                size={15}
+                stroke-width={1.75}
+                class="translate-y-[1px] opacity-50"
+                aria-hidden="true"
+              />
+            </a>
+          </h3>
+
+          <p class="mt-2 max-w-[54ch] text-[0.9375rem] leading-[1.65] text-muted">
+            {project.description}
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5">
+            <ul class="flex flex-wrap gap-1.5" aria-label={`${project.title} tech stack`}>
+              {project.stack.map((tech) => (
+                <li class="chip">{tech}</li>
+              ))}
+            </ul>
+
+            {project.demo && (
+              <a
+                class="quiet-link text-[0.8125rem]"
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} live demo (opens in a new tab)`}
+              >
+                Live demo
+              </a>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

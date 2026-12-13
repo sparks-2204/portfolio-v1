@@ -1,0 +1,23 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { site } from "../data/site";
+---
+
+<section id="about" aria-labelledby="about-heading" class="section shell">
+  <SectionHeading id="about-heading" label="about" />
+
+  <p class="mt-7 max-w-[60ch] text-[1.0625rem] leading-[1.72] sm:mt-8">
+    {site.about}
+  </p>
+
+  <dl class="mt-10 space-y-2.5">
+    {
+      site.skills.map((skill) => (
+        <div class="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 sm:grid-cols-[7.5rem_1fr]">
+          <dt class="font-mono text-[0.75rem] leading-6 text-muted">{skill.label}</dt>
+          <dd class="text-[0.9375rem] leading-6">{skill.items.join(", ")}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

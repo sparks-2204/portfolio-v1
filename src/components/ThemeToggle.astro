@@ -1,0 +1,109 @@
+---
+import { Moon, Sun } from "@lucide/astro";
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class="theme-toggle"
+  aria-label="Switch to dark theme"
+  title="Switch to dark theme"
+>
+  <Moon class="icon icon-moon" size={16} stroke-width={1.75} aria-hidden="true" />
+  <Sun class="icon icon-sun" size={16} stroke-width={1.75} aria-hidden="true" />
+</button>
+
+<script>
+  type ViewTransitionDocument = Document & {
+    startViewTransition?: (callback: () => void) => { ready: Promise<void> };
+  };
+
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+
+  if (button instanceof HTMLButtonElement) {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const readStoredTheme = (): string | null => {
+      try {
+        return localStorage.getItem("theme");
+      } catch {
+        return null;
+      }
+    };
+
+    const currentTheme = (): "light" | "dark" =>
+      root.dataset.theme === "dark" ? "dark" : "light";
+
+    const syncLabel = () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      const label = `Switch to ${next} theme`;
+      button.setAttribute("aria-label", label);
+      button.title = label;
+    };
+
+    const commit = (next: "light" | "dark", persist = true) => {
+      root.dataset.theme = next;
+      if (persist) {
+        try {
+          localStorage.setItem("theme", next);
+        } catch {
+          /* Ignore blocked storage. */
+        }
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", next === "dark" ? "#121411" : "#f7f7f3");
+      }
+      syncLabel();
+    };
+
+    button.addEventListener("click", () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const startViewTransition = (document as ViewTransitionDocument).startViewTransition?.bind(document);
+
+      if (!startViewTransition || reduceMotion) {
+        commit(next);
+        return;
+      }
+
+      const rect = button.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+
+      const transition = startViewTransition(() => commit(next));
+
+      transition.ready
+        .then(() => {
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${radius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 450,
+              easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            } as KeyframeAnimationOptions,
+          );
+        })
+        .catch(() => {
+          /* If the wipe is interrupted, the theme has still been applied. */
+        });
+    });
+
+    // Follow the OS until the visitor makes a choice of their own.
+    media.addEventListener("change", (event) => {
+      if (!readStoredTheme()) commit(event.matches ? "dark" : "light", false);
+    });
+
+    syncLabel();
+  }
+</script>

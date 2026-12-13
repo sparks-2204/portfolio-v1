@@ -1,0 +1,31 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { site } from "../data/site";
+---
+
+<section id="experience" aria-labelledby="experience-heading" class="section shell">
+  <SectionHeading id="experience-heading" label="experience" />
+
+  <ul class="mt-6 divide-y divide-rule">
+    {
+      site.experience.map((job) => (
+        <li class="py-6 sm:grid sm:grid-cols-[7.5rem_1fr] sm:gap-x-8 sm:py-7">
+          <p class="font-mono text-[0.6875rem] leading-5 text-muted sm:pt-0.5">
+            {job.period}
+          </p>
+          <div class="mt-1.5 sm:mt-0">
+            <h3 class="text-[1.0625rem] leading-snug font-medium tracking-[-0.015em]">
+              {job.role}
+            </h3>
+            <p class="mt-0.5 text-[0.875rem] leading-[1.5] text-muted">
+              {job.organization}
+            </p>
+            <p class="mt-2 max-w-[54ch] text-[0.9375rem] leading-[1.65] text-muted">
+              {job.description}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

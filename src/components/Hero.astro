@@ -1,0 +1,86 @@
+---
+import { Download, Mail } from "@lucide/astro";
+import BrandIcon from "./BrandIcon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { site } from "../data/site";
+---
+
+<header class="shell">
+  <div class="flex justify-end pt-5 sm:pt-7">
+    <ThemeToggle />
+  </div>
+
+  <div class="pt-14 pb-2 sm:pt-24">
+    <h1 class="name">
+      {site.name}<span class="text-accent" aria-hidden="true">.</span>
+    </h1>
+
+    <p class="mt-6 max-w-[33ch] text-[1.0625rem] leading-[1.6] text-muted sm:mt-7 sm:text-[1.1875rem]">
+      {site.tagline}
+    </p>
+
+    <ul class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.9375rem] sm:mt-10">
+      <li>
+        <a
+          class="quiet-link group inline-flex items-center gap-2"
+          href={site.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <BrandIcon
+            name="github"
+            size={15}
+            class="text-muted transition-colors group-hover:text-accent"
+          />
+          GitHub<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="quiet-link group inline-flex items-center gap-2"
+          href={site.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <BrandIcon
+            name="linkedin"
+            size={15}
+            class="text-muted transition-colors group-hover:text-accent"
+          />
+          LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li>
+        <a class="quiet-link group inline-flex items-center gap-2" href={`mailto:${site.links.email}`}>
+          <Mail
+            size={15}
+            stroke-width={1.75}
+            class="text-muted transition-colors group-hover:text-accent"
+            aria-hidden="true"
+          />
+          Email
+        </a>
+      </li>
+      {
+        site.resume.show && (
+          <li>
+            <a
+              class="quiet-link group inline-flex items-center gap-2"
+              href={site.resume.href}
+              download
+            >
+              <Download
+                size={15}
+                stroke-width={1.75}
+                class="text-muted transition-colors group-hover:text-accent"
+                aria-hidden="true"
+              />
+              {site.resume.label}
+              <span class="sr-only"> (PDF download)</span>
+            </a>
+          </li>
+        )
+      }
+    </ul>
+  </div>
+</header>
