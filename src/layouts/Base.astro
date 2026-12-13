@@ -4,6 +4,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "../styles/global.css";
 import CustomCursor from "../components/CustomCursor.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { site } from "../data/site";
 
 interface Props {
@@ -64,6 +65,7 @@ const {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <CustomCursor />
+    <SectionNav />
     <slot />
   </body>
 </html>

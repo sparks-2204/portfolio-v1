@@ -1,0 +1,115 @@
+---
+const sections = [
+  { id: "top", label: "intro" },
+  { id: "projects", label: "projects" },
+  { id: "experience", label: "experience" },
+  { id: "about", label: "about" },
+  { id: "contact", label: "contact" },
+];
+---
+
+<nav class="site-nav" aria-label="Sections">
+  <p class="site-nav-label" aria-hidden="true">contents</p>
+  <ul class="site-nav-list">
+    {
+      sections.map((section, index) => (
+        <li>
+          <a
+            class:list={["site-nav-link", { "is-active": index === 0 }]}
+            href={`#${section.id}`}
+            data-section={section.id}
+            aria-current={index === 0 ? "location" : undefined}
+          >
+            {section.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".site-nav-link"));
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.section ?? ""))
+    .filter((section): section is HTMLElement => section !== null);
+
+  if (links.length > 0 && sections.length > 0) {
+    let lockedId: string | null = null;
+    let lockedAt = 0;
+
+    const setActive = (id: string) => {
+      for (const link of links) {
+        const isActive = link.dataset.section === id;
+        link.classList.toggle("is-active", isActive);
+
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+
+    const update = () => {
+      // Keep a clicked destination active while its smooth scroll settles.
+      if (lockedId && performance.now() - lockedAt < 1500) {
+        setActive(lockedId);
+        return;
+      }
+
+      // The section crossing the upper third of the viewport is "current".
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let activeId = sections[0]?.id ?? "top";
+
+      for (const section of sections) {
+        if (section.offsetTop <= marker) activeId = section.id;
+      }
+
+      // Short final sections still need a current state at the page bottom.
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const last = sections.at(-1);
+
+      if (atBottom && last) activeId = last.id;
+
+      setActive(activeId);
+    };
+
+    for (const link of links) {
+      link.addEventListener("click", () => {
+        const id = link.dataset.section;
+
+        if (!id) return;
+
+        lockedId = id;
+        lockedAt = performance.now();
+        setActive(id);
+      });
+    }
+
+    // A real scroll input means the visitor is driving again.
+    const releaseLock = () => {
+      lockedId = null;
+    };
+
+    window.addEventListener("wheel", releaseLock, { passive: true });
+    window.addEventListener("touchmove", releaseLock, { passive: true });
+    window.addEventListener("keydown", releaseLock);
+    window.addEventListener("pointerdown", releaseLock);
+
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+
+    update();
+  }
+</script>

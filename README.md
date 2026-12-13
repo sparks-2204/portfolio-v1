@@ -72,6 +72,14 @@ It only activates for a fine pointer (`pointer: fine`) and turns itself off when
 
 To remove it, delete the `<CustomCursor />` line from `src/layouts/Base.astro`. The remaining styles and script become inert.
 
+## Navigation
+
+`src/components/SectionNav.astro` renders a one-page section index for intro, projects, experience, about, and contact. At 1080px and wider it sits in the left margin as a small monospaced list with a moss square beside the current section. Below that it becomes a fixed bottom bar with the same five links.
+
+The current section updates on scroll: whichever section crosses the upper third of the viewport is marked, and `aria-current="location"` is set on its link. At the bottom of the page the last section stays current. Clicking a link keeps that destination marked while its smooth scroll settles.
+
+To remove the nav, delete `<SectionNav />` from `src/layouts/Base.astro` and the `.site-nav` rules from `src/styles/global.css`.
+
 ## Structure
 
 ```
@@ -88,6 +96,7 @@ src/
     Hero.astro
     Projects.astro
     SectionHeading.astro
+    SectionNav.astro   section index / scroll spy
     ThemeToggle.astro
   data/site.ts        all editable content
   layouts/Base.astro  head, fonts, theme boot script
@@ -97,7 +106,7 @@ src/
 
 ## Notes
 
-- No nav, hamburger, carousel, or form. The page is short enough to scroll, and the contact section links directly to email.
+- No hamburger, carousel, or form. The nav is a plain section index, and the contact section links directly to email.
 - External links open in a new tab and say so in their accessible labels.
 - Focus rings are visible, link labels are explicit, and all text colors meet WCAG AA contrast in both themes.
 - Update `site` in `astro.config.mjs` to your real domain if you want absolute URLs in metadata.
