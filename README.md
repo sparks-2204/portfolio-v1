@@ -1,4 +1,4 @@
-# Portfolio
+# Personal Portfolio
 
 Personal Portfolio Website of Sai Puneeth Balaji. Minimalist Style Portfolio built using Astro, Tailwind CSS, Lucide Icons.
 
@@ -105,18 +105,6 @@ It only activates for a fine pointer (`pointer: fine`) and turns itself off when
 
 To remove it, delete the `<CustomCursor />` line from `src/layouts/Base.astro`. The remaining styles and script become inert.
 
-## Navigation
-
-`src/components/SectionNav.astro` renders a one-page section index for intro, projects, blog, experience, about, and contact. At 1080px and wider it sits in the left margin as a numbered typographic list with a moss square beside the current section.
-
-Below 1080px the theme toggle and a menu button live in a fixed header bar, so they stay reachable while the page scrolls. The button opens a full-screen paper panel with the same sections set in large display type: numbered rows, a moss square on the current section, and an arrow on hover. The panel drops down from the header, the rows fade in one after another, and choosing a section lifts the panel away while the page scrolls smoothly to that section.
-
-The mobile menu is a native disclosure, so it still opens without JavaScript. Small enhancements handle Escape, closing after a section is chosen, moving focus to the chosen section, and the open/close animation.
-
-The current section updates on scroll: whichever section crosses the upper third of the viewport is marked, and `aria-current="location"` is set on its link. At the bottom of the page the last section stays current. Clicking a link keeps that destination marked while its smooth scroll settles.
-
-To remove the nav, delete `<SectionNav />` from `src/layouts/Base.astro`, remove `<MobileNav />` from `src/components/Hero.astro`, and remove the `.site-nav`, `.top-actions`, and `.mobile-*` rules from `src/styles/global.css`.
-
 ## Structure
 
 ```
@@ -158,7 +146,6 @@ src/
 
 ## Notes
 
-- No carousel or form. The nav is a plain section index, and the contact section links directly to email.
 - External links open in a new tab and say so in their accessible labels.
 - Focus rings are visible, link labels are explicit, and all text colors meet WCAG AA contrast in both themes.
 - Update `site` in `astro.config.mjs` to your real domain if you want absolute URLs in metadata.
