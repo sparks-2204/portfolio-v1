@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import SectionHeading from "./SectionHeading.astro";
-import { site } from "../data/site";
+import { site, type Project } from "../data/site";
 ---
 
 <section id="projects" aria-labelledby="projects-heading" class="section shell">
@@ -9,24 +9,30 @@ import { site } from "../data/site";
 
   <ul class="mt-6 divide-y divide-rule">
     {
-      site.projects.map((project) => (
+      site.projects.map((project: Project) => (
         <li class="py-7 sm:py-8">
           <h3 class="text-[1.3125rem] leading-snug font-medium tracking-[-0.02em]">
-            <a
-              class="title-link inline-flex items-baseline gap-1.5"
-              href={project.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title}, source on GitHub`}
-            >
-              {project.title}
-              <ArrowUpRight
-                size={15}
-                stroke-width={1.75}
-                class="translate-y-[1px] opacity-50"
-                aria-hidden="true"
-              />
-            </a>
+            {
+              project.repo ? (
+                <a
+                  class="title-link inline-flex items-baseline gap-1.5"
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title}, source on GitHub`}
+                >
+                  {project.title}
+                  <ArrowUpRight
+                    size={15}
+                    stroke-width={1.75}
+                    class="translate-y-[1px] opacity-50"
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : (
+                project.title
+              )
+            }
           </h3>
 
           <p class="mt-2 max-w-[54ch] text-[0.9375rem] leading-[1.65] text-muted">

@@ -13,7 +13,7 @@ export type Project = {
   description: string;
   /** Tech stack tags, rendered in monospace. */
   stack: string[];
-  /** Source repository. The project title links here. */
+  /** Optional source repository. When set, the title links here with an arrow. */
   repo?: string;
   /** Optional live demo. Remove the line to hide it. */
   demo?: string;
