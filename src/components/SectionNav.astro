@@ -3,7 +3,14 @@ import { sections } from "../data/navigation";
 ---
 
 <nav class="site-nav" aria-label="Sections">
-  <p class="site-nav-label" aria-hidden="true">contents</p>
+  <div class="site-nav-head">
+    <p class="section-label" aria-hidden="true">contents</p>
+    <span class="site-nav-rule" aria-hidden="true"></span>
+    <p class="site-nav-count" aria-hidden="true">
+      {String(sections.length).padStart(2, "0")}
+    </p>
+  </div>
+
   <ul class="site-nav-list">
     {
       sections.map((section, index) => (
@@ -14,7 +21,11 @@ import { sections } from "../data/navigation";
             data-section={section.id}
             aria-current={index === 0 ? "location" : undefined}
           >
-            {section.label}
+            <span class="site-nav-index" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="site-nav-word">{section.label}</span>
+            <span class="site-nav-mark" aria-hidden="true" />
           </a>
         </li>
       ))
