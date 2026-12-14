@@ -14,7 +14,7 @@ export type Project = {
   /** Tech stack tags, rendered in monospace. */
   stack: string[];
   /** Source repository. The project title links here. */
-  repo: string;
+  repo?: string;
   /** Optional live demo. Remove the line to hide it. */
   demo?: string;
 };
@@ -31,83 +31,81 @@ export type Experience = {
 };
 
 export const site = {
-  name: "Your Name",
-  tagline: "CS student building things for the web.",
+  name: "Sai Puneeth Balaji",
+  tagline: "Building things that think.",
 
   /** Used for <title>, social previews, and the page description. */
   description:
-    "Portfolio of Your Name, a computer science student building things for the web.",
+    "Personal Portfolio of Sai Puneeth Balaji, upcoming AI Engineer. I am currently learning things related to Generative AI, Deep Learning, LLMs and related fields.",
 
   links: {
-    github: "https://github.com/yourusername",
-    linkedin: "https://www.linkedin.com/in/yourname",
-    email: "you@example.com",
+    github: "https://github.com/sparks-2204",
+    linkedin: "https://www.linkedin.com/in/sai-puneeth-balaji/",
+    email: "saipuneethbalaji@gmail.com",
   },
 
   /** A placeholder resume PDF is included at public/resume.pdf — replace it. */
   resume: {
     show: true,
-    href: "/resume.pdf",
+    href: "/Sai_Puneeth_Resume__Nov_26.pdf",
     label: "Résumé",
   },
 
   projects: [
     {
-      title: "Project One",
+      title: "Self Supervised Contrastive Learning for Brain Tumor Classification",
       description:
-        "A course planner that turns a degree checklist into a drag-and-drop semester plan.",
-      stack: ["TypeScript", "React", "Postgres"],
-      repo: "https://github.com/yourusername/project-one",
-      demo: "https://project-one.example.com",
+        "Academic Project by a team of 3. Used Contrastive Learning with Domain Specific Augmentations for Brain Tumor MRI Classification. Implemented custom MRI-specific data augmentation techniques, including Gaussian noise, Gaussian blur, affine transformations, and modality-aware intensity variations to preserve medically relevant features.",
+      stack: ["Python", "Pytorch", "Kaggle Datasets"],
     },
     {
-      title: "Project Two",
+      title: "Smart Flood Adaptive Bridge System for Disaster Response",
       description:
-        "A command-line tool that reads a messy git history and writes a week-by-week changelog.",
-      stack: ["Python", "Git"],
-      repo: "https://github.com/yourusername/project-two",
+        "Developed an IoT-enabled smart bridge system using ultrasonic sensors and servo motors to detect rising water levels and autonomously adjust bridge elevation, with YOLOv8-based safety verification. Built a real-time monitoring and notification pipeline using Node.js, Twilio API, and ThingSpeak dashboards for automated alerts and remote system visualization.",
+      stack: ["IoT", "YOLOv8", "Node.js", "Twilio API", "ThingSpeak"],
     },
     {
-      title: "Project Three",
+      title: "GovNav - Unified Government Notification Platform",
       description:
-        "A browser extension that swaps the new-tab page for a single, quiet to-do list.",
-      stack: ["TypeScript", "Svelte", "Chrome APIs"],
-      repo: "https://github.com/yourusername/project-three",
-      demo: "https://project-three.example.com",
+        "Developed a full-stack web application to centralize and categorize government notifications from multiple official websites, improving accessibility and discoverability. Built web scraping pipelines using Playwright with robots.txt compliance and rate-limiting.",
+      stack: ["React.js", "Express.js", "MongoDB", "Mongoose", "Playwright", "Google Generative AI"],
+      repo: "https://github.com/sparks-2204/GovNav",
+    },
+    {
+      title: "TripTrek - Travel Itinerary Planner",
+      description:
+        "Designed and developed an intelligent Travel Planning Web App using the Streamlit framework with seamless integration of Generative AI capabilities powered by PALM's Chat-Bison-001 Model. Conducted thorough investigations and fine-tuning of AI models to ensure accurate and user-focused outputs.",
+      stack: ["Python", "Streamlit", "Google Generative AI"],
     },
   ] satisfies Project[],
 
   experience: [
     {
-      role: "Software Engineering Intern",
-      organization: "Company Name, City",
-      period: "Summer 2026",
+      role: "Digital Specialist Engineer Trainee",
+      organization: "Infosys Limited, Mysore",
+      period: "August 2026 - Present",
       description:
-        "Built an internal reporting tool that cut a weekly manual process down to a single click, working across the API and frontend.",
+        "Currently undergoing training in AI Engineering and learning AI Tools, Frameworks, Agentic AI Development to drive growth and scale systems as a Forward Deployed Engineer.",
     },
     {
-      role: "Teaching Assistant, Data Structures",
-      organization: "Your University",
-      period: "2025 - Present",
+      role: "Intern",
+      organization: "SmartInternz x Google Cloud (Collab.)",
+      period: "June 2024 - August 2024",
       description:
-        "Run weekly office hours and grade assignments for a 200-person course, with a focus on recursion and complexity analysis.",
-    },
-    {
-      role: "Open Source Contributor",
-      organization: "Project Name",
-      period: "2024 - Present",
-      description:
-        "Contribute accessibility fixes and documentation to an open-source component library used by student projects on campus.",
+        "Learned to build advanced Generative AI applications using Gemini and Streamlit, focusing on creating interactive and user-friendly AI-driven web tools. Gained hands-on experience in integrating AI capabilities into dynamic web environments. Developed the TripTrek application as a part of this internship",
     },
   ] satisfies Experience[],
 
   /** Two or three sentences. Plain text. */
   about:
-    "I'm a computer science student at Your University, where I mostly build for the web and tinker with developer tools. I care about small, well-made interfaces and the unglamorous work that makes them reliable. Right now I'm looking for an internship where I can learn from people who care about that too.",
+    "Hello! I recently graduated from Bachelor in Technology at Vellore Institute of Technology, Chennai in the field of Computer Science and Engineering. I mostly dabbled in Web Development during my university days, but right now, I am mostly learning Deep Learning, AI Engineering, Machine Learning Systems. I enjoy exploring new technologies, passionate about problem solving and building meaningful solutions. I'm always eager to learn, improve my skills and take on new challenges.",
 
   skills: [
-    { label: "Languages", items: ["TypeScript", "Python", "C", "SQL"] },
-    { label: "Tools", items: ["React", "Node.js", "Postgres", "Git", "Linux"] },
+    { label: "Programming Languages", items: ["Python", "C++", "Java", "SQL"] },
+    {label: "Backend and Web Development", items: ["FastAPI", "NodeJS", "ExpressJS", "REST APIs", "Streamlit"]},
+    {label: "AI/ML", items: ["Machine Learning", "LLMs", "LangChain", "LangGraph", "RAG", "Agentic AI", "PyTorch (Currently Learning)"]},
+    { label: "Tools & Technologies", items: ["MongoDB", "Git", "GitHub", "GitLab", "Postman", "Bruno", "Agentic Coding Tools (Codex, Opencode etc.)"] },
+    {label: "Coursework", items: ["Data Structures & Algorithms", "Database Management Systems", "Object Oriented Programming", "Computer Networks", "Operating Systems", "Software Engineering"]}
   ],
 
   contactIntro:
@@ -116,7 +114,7 @@ export const site = {
   blogIntro:
     "Notes on building for the web, the tools I use, and the things I learn along the way.",
 
-  footerNote: "Built with Astro and Tailwind CSS",
+  footerNote: "\"Per Aspera Ad Astra\"",
 };
 
 export type Site = typeof site;
