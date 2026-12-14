@@ -113,6 +113,9 @@ export const site = {
   contactIntro:
     "Have a question, a role, or a project worth building? Email is the fastest way to reach me.",
 
+  blogIntro:
+    "Notes on building for the web, the tools I use, and the things I learn along the way.",
+
   footerNote: "Built with Astro and Tailwind CSS",
 };
 

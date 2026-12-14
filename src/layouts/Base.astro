@@ -10,12 +10,25 @@ import { site } from "../data/site";
 interface Props {
   title?: string;
   description?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  tags?: string[];
 }
 
 const {
   title = `${site.name} — ${site.tagline}`,
   description = site.description,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  author = site.name,
+  tags = [],
 } = Astro.props;
+
+// The section rail links to one-page anchors, so it only belongs on the home page.
+const isHome = Astro.url.pathname === "/";
 ---
 
 <!doctype html>
@@ -25,16 +38,31 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={site.name} />
+    <meta name="author" content={author} />
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7f7f3" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
+    {
+      type === "article" && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )
+    }
+    {
+      type === "article" && modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+      )
+    }
+    {type === "article" && author && <meta property="article:author" content={author} />}
+    {
+      type === "article" &&
+        tags.map((tag) => <meta property="article:tag" content={tag} />)
+    }
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
@@ -75,7 +103,7 @@ const {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <CustomCursor />
-    <SectionNav />
+    {isHome && <SectionNav />}
     <slot />
   </body>
 </html>

@@ -1,0 +1,59 @@
+---
+import { ArrowLeft } from "@lucide/astro";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import PostList from "../../components/PostList.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { getBlogPosts } from "../../lib/blog";
+import { site } from "../../data/site";
+
+const posts = await getBlogPosts();
+const count = String(posts.length).padStart(2, "0");
+---
+
+<Base title={`Blog — ${site.name}`} description={`Notes and articles by ${site.name}.`}>
+  <PageHeader />
+
+  <main id="main" class="shell">
+    <div class="pt-10 pb-2 sm:pt-12">
+      <a
+        class="inline-flex items-center gap-2 rounded-full border border-rule px-3.5 py-1.5 font-mono text-[0.6875rem] tracking-[0.01em] text-muted transition-colors hover:border-accent hover:text-accent"
+        href="/"
+      >
+        <ArrowLeft size={12} stroke-width={1.75} aria-hidden="true" />
+        Back to portfolio
+      </a>
+
+      <div class="mt-8 flex items-center gap-5 sm:mt-10">
+        <p class="section-label">blog</p>
+        <span class="h-px flex-1 bg-rule" aria-hidden="true"></span>
+        <p class="font-mono text-[0.6875rem] text-muted" aria-hidden="true">{count}</p>
+      </div>
+
+      <h1
+        class="mt-7 text-[clamp(2.4rem,8vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.045em]"
+      >
+        Blog<span class="text-accent" aria-hidden="true">.</span>
+      </h1>
+
+      <p class="mt-5 max-w-[48ch] text-[1.0625rem] leading-[1.65] text-muted">
+        {site.blogIntro}
+      </p>
+    </div>
+
+    <div class="mt-12 sm:mt-16">
+      {
+        posts.length > 0 ? (
+          <PostList posts={posts} headingLevel="h2" bordered />
+        ) : (
+          <p class="border-t border-rule pt-8 text-[0.9375rem] text-muted">
+            No posts yet. Add a Markdown file to{" "}
+            <code class="font-mono text-[0.8125rem]">src/content/blog/</code>.
+          </p>
+        )
+      }
+    </div>
+  </main>
+
+  <SiteFooter />
+</Base>

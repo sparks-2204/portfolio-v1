@@ -37,6 +37,37 @@ Section ids and labels for the nav live in `src/data/navigation.ts`.
 
 Search for `Your Name`, `Your University`, `Company Name`, `Project Name`, `yourusername`, and `you@example.com` to catch every placeholder.
 
+## Blog
+
+Posts are plain Markdown files in **`src/content/blog/`**. Add a file such as
+`src/content/blog/my-new-post.md` and it appears automatically after the next
+build and deploy: in the homepage blog section, on the `/blog` archive page, and
+at its own `/blog/my-new-post` URL. No TypeScript, component, or route changes
+are needed.
+
+Frontmatter is validated by `src/content.config.ts`:
+
+```md
+---
+title: "Getting Started with Astro"
+description: "A practical introduction to building websites with Astro."
+pubDate: 2026-12-14
+updatedDate: 2026-12-15 # optional
+author: "Sai Puneeth Balaji" # optional, defaults to site.name
+tags: # optional
+  - Astro
+  - Web Development
+---
+
+Post content starts here.
+```
+
+`pubDate` is required. `updatedDate`, `author`, and `tags` are optional. A
+missing or blank `tags:` key is treated as an empty list, and a single string
+such as `tags: Astro` is accepted too. The build fails with a clear error if a
+required field is missing, a date cannot be parsed, or `updatedDate` is earlier
+than `pubDate`.
+
 The résumé link points at `public/resume.pdf`, which currently holds a clearly marked placeholder. Replace that file and the link works as-is.
 
 ## Design tokens
@@ -76,7 +107,7 @@ To remove it, delete the `<CustomCursor />` line from `src/layouts/Base.astro`. 
 
 ## Navigation
 
-`src/components/SectionNav.astro` renders a one-page section index for intro, projects, experience, about, and contact. At 1080px and wider it sits in the left margin as a small monospaced list with a moss square beside the current section.
+`src/components/SectionNav.astro` renders a one-page section index for intro, projects, blog, experience, about, and contact. At 1080px and wider it sits in the left margin as a numbered typographic list with a moss square beside the current section.
 
 Below 1080px the theme toggle and a menu button live in a fixed header bar, so they stay reachable while the page scrolls. The button opens a full-screen paper panel with the same sections set in large display type: numbered rows, a moss square on the current section, and an arrow on hover. The panel drops down from the header, the rows fade in one after another, and choosing a section lifts the panel away while the page scrolls smoothly to that section.
 
@@ -95,22 +126,34 @@ public/
 src/
   components/
     About.astro
+    Blog.astro        homepage blog section
     BrandIcon.astro   GitHub / LinkedIn marks
     Contact.astro
     CustomCursor.astro
     Experience.astro
     Hero.astro
     MobileNav.astro   header menu for small screens
+    PageHeader.astro  inner-page wordmark + theme toggle
+    PostList.astro    shared blog listing
     Projects.astro
     SectionHeading.astro
     SectionNav.astro  desktop section index / scroll spy
+    SiteFooter.astro
     ThemeToggle.astro
+  content/
+    blog/             Markdown posts
   data/
     navigation.ts     section ids and labels
     site.ts           all editable content
   layouts/Base.astro  head, fonts, theme boot script
-  pages/index.astro   page composition
+  lib/blog.ts         collection sorting and date helpers
+  pages/
+    blog/
+      index.astro     blog archive
+      [...slug].astro post page for every Markdown file
+    index.astro       page composition
   styles/global.css   tokens, components, print styles
+  content.config.ts   blog collection schema
 ```
 
 ## Notes

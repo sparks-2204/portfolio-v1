@@ -1,0 +1,37 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import PostList from "./PostList.astro";
+import { getBlogPosts } from "../lib/blog";
+import { site } from "../data/site";
+
+const posts = await getBlogPosts();
+
+---
+
+<section id="blog" aria-labelledby="blog-heading" class="section shell">
+  <div class="flex items-center gap-4">
+    <div class="flex-1">
+      <SectionHeading id="blog-heading" label="blog" />
+    </div>
+  </div>
+
+  <p class="mt-5 max-w-[52ch] text-[0.9375rem] leading-[1.65] text-muted">
+    {site.blogIntro}
+  </p>
+
+  {
+    posts.length > 0 ? (
+      <div class="mt-6">
+        <PostList posts={posts} />
+      </div>
+    ) : (
+      <p class="mt-6 border-t border-rule pt-7 text-[0.9375rem] text-muted">
+        No posts yet. Add a Markdown file to <code class="font-mono text-[0.8125rem]">src/content/blog/</code>.
+      </p>
+    )
+  }
+
+  <p class="mt-7">
+    <a class="quiet-link text-[0.875rem]" href="/blog/">Blog archive</a>
+  </p>
+</section>

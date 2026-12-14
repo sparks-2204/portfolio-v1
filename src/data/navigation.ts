@@ -7,6 +7,7 @@ export type NavSection = {
 export const sections: NavSection[] = [
   { id: "top", label: "intro" },
   { id: "projects", label: "projects" },
+  { id: "blog", label: "blog" },
   { id: "experience", label: "experience" },
   { id: "about", label: "about" },
   { id: "contact", label: "contact" },

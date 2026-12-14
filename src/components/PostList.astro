@@ -1,0 +1,63 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import { formatPostDate, getReadingTime, type BlogPost } from "../lib/blog";
+
+interface Props {
+  posts: BlogPost[];
+  /** Posts are h3s under a section heading, and h2s on the archive page. */
+  headingLevel?: "h2" | "h3";
+  /** Draw a rule above the first post. */
+  bordered?: boolean;
+}
+
+const { posts, headingLevel = "h3", bordered = false } = Astro.props;
+const Heading = headingLevel;
+---
+
+<ul class:list={["divide-y divide-rule", { "border-t border-rule": bordered }]}>
+  {
+    posts.map((post) => (
+      <li>
+        <article class="py-7 sm:py-8">
+          <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[0.6875rem] text-muted">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {formatPostDate(post.data.pubDate)}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span>{getReadingTime(post.body)} min read</span>
+          </p>
+
+          <Heading class="mt-2.5 text-[1.3125rem] leading-snug font-medium tracking-[-0.02em]">
+            <a
+              class="title-link inline-flex items-baseline gap-1.5"
+              href={`/blog/${post.id}/`}
+            >
+              {post.data.title}
+              <ArrowUpRight
+                size={15}
+                stroke-width={1.75}
+                class="translate-y-[1px] opacity-50"
+                aria-hidden="true"
+              />
+            </a>
+          </Heading>
+
+          <p class="mt-2 max-w-[58ch] text-[0.9375rem] leading-[1.65] text-muted">
+            {post.data.description}
+          </p>
+
+          {post.data.tags.length > 0 && (
+            <ul
+              class="mt-4 flex flex-wrap gap-1.5"
+              aria-label={`Tags for ${post.data.title}`}
+            >
+              {post.data.tags.map((tag) => (
+                <li class="chip">{tag}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      </li>
+    ))
+  }
+</ul>

@@ -733,6 +733,201 @@
   }
 }
 
+/* ── Blog post prose ──────────────────────────────────────────────────────── */
+
+.post-body {
+  max-width: 68ch;
+  margin-top: 2.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.post-body > * + * {
+  margin-top: 1.35em;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  scroll-margin-top: 6rem;
+}
+
+.post-body h2 {
+  margin-top: 2.5em;
+  font-size: clamp(1.45rem, 3vw, 1.75rem);
+}
+
+.post-body h3 {
+  margin-top: 2em;
+  font-size: 1.25rem;
+}
+
+.post-body h4 {
+  margin-top: 1.8em;
+  font-size: 1.0625rem;
+}
+
+.post-body a {
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+
+.post-body a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.post-body strong {
+  font-weight: 600;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.35rem;
+}
+
+.post-body ul {
+  list-style: disc;
+}
+
+.post-body ol {
+  list-style: decimal;
+}
+
+.post-body li {
+  padding-left: 0.25rem;
+}
+
+.post-body li + li {
+  margin-top: 0.45em;
+}
+
+.post-body li::marker {
+  color: var(--muted);
+}
+
+.post-body blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
+
+.post-body blockquote p + p {
+  margin-top: 0.8em;
+}
+
+.post-body hr {
+  margin-block: 2.5rem;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.post-body code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+.post-body :not(pre) > code {
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.1em 0.35em;
+  background-color: var(--chip);
+}
+
+.post-body pre {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1rem 1.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.post-body pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+/* Shiki emits both palettes; choose one with the site theme. */
+.post-body .astro-code,
+.post-body .astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+/* Switch to the dark palette with the site theme. */
+[data-theme="dark"] .post-body .astro-code,
+[data-theme="dark"] .post-body .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .post-body .astro-code,
+  :root:not([data-theme]) .post-body .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.post-body th,
+.post-body td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-body th {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.post-body .footnotes {
+  margin-top: 3rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
 /* ── Custom cursor ────────────────────────────────────────────────────────── */
 
 html.has-custom-cursor,
@@ -814,6 +1009,13 @@ html.has-custom-cursor .custom-cursor {
 
   html {
     background: #ffffff;
+  }
+
+  /* Code blocks should not print as dark panels. */
+  [data-theme] .post-body .astro-code,
+  [data-theme] .post-body .astro-code span {
+    color: var(--shiki-light) !important;
+    background-color: var(--shiki-light-bg) !important;
   }
 
   .theme-toggle,
